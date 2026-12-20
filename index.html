@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#7f251e">
   <title>Los Pollos Hermanos — Густаво Фринг и его команда</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preload" href="media/hero-poster.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
   <script defer src="script.js"></script>
 </head>
@@ -23,7 +24,7 @@
 </header>
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <video class="hero-video" id="hero-video" muted loop playsinline preload="none" aria-hidden="true" data-src="media/los-pollos-falling-chicken.mp4"></video>
+    <video class="hero-video" id="hero-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="media/hero-poster.webp" data-src="media/los-pollos-falling-chicken.mp4"></video>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">Los Pollos Hermanos</p>
@@ -99,14 +100,16 @@
       <button type="button" data-step="-1" aria-label="Предыдущий кадр">←</button><span id="gallery-position" aria-live="polite">1 / 6</span><button type="button" data-step="1" aria-label="Следующий кадр">→</button>
     </div>
     <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
-      <h3 class="viewer__title" id="viewer-title"></h3>
+      <div class="viewer__header">
+        <h3 class="viewer__title" id="viewer-title"></h3>
+        <button class="viewer__close" type="button" id="close-viewer" aria-label="Закрыть просмотр фотографий"><span aria-hidden="true">×</span></button>
+      </div>
       <div class="viewer__image" id="viewer-image"></div>
       <div class="viewer__controls" role="group" aria-label="Перелистывание фотографий">
         <button type="button" data-view-step="-1" aria-label="Предыдущая фотография">←</button>
         <span class="viewer__position" id="viewer-position" aria-live="polite" aria-atomic="true">1 / 6</span>
         <button type="button" data-view-step="1" aria-label="Следующая фотография">→</button>
       </div>
-      <button class="viewer__close" type="button" id="close-viewer">Закрыть <span aria-hidden="true">×</span></button>
     </dialog>
   </section>
 
@@ -118,7 +121,7 @@
         <label for="name">Имя</label><input id="name" name="name" autocomplete="name" required minlength="2" maxlength="60" aria-describedby="name-error"><small id="name-error" class="field-error" hidden></small>
         <label for="email">Электронная почта</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><small id="email-error" class="field-error" hidden></small>
         <label for="message">Сообщение</label><textarea id="message" name="message" required minlength="3" maxlength="1000" rows="5" aria-describedby="message-error"></textarea><small id="message-error" class="field-error" hidden></small>
-        <p class="form-note" id="form-note">Имя, адрес почты и сообщение будут переданы в Formspree для доставки вашего сообщения.</p>
+        <p class="form-note" id="form-note">Formspree передаст ваше имя, электронную почту и сообщение автору учебного сайта.</p>
         <button class="button" type="submit">Отправить <span aria-hidden="true">→</span></button>
       </form>
       <div class="status-card"><h3>Статус отправки</h3><p id="form-status" role="status">Здесь появится статус вашего сообщения.</p></div>

@@ -63,6 +63,15 @@ menuButton.addEventListener('click', () => {
   setMenu(!menu.classList.contains('open'));
 });
 
+function closeMenuOutside(event) {
+  if (!menu.classList.contains('open')) return;
+  if (menu.contains(event.target) || menuButton.contains(event.target)) return;
+  setMenu(false);
+}
+
+document.addEventListener('focusin', closeMenuOutside);
+document.addEventListener('pointerdown', closeMenuOutside);
+
 menu.addEventListener('click', event => {
   const link = event.target.closest('a');
 
@@ -158,7 +167,8 @@ document.querySelectorAll('[data-view-step]').forEach(button => {
 cards.forEach((card, i) => {
   card.addEventListener('click', () => {
     galleryTrigger = card;
-
+    // При сужении окна исходный кадр должен остаться доступным для фокуса.
+    showSlide(i);
     showView(i);
     viewer.showModal();
     closeViewer.focus();
@@ -209,7 +219,7 @@ const form = document.querySelector('#contact-form');
 
 const submit = form.querySelector('button[type="submit"]');
 const status = document.querySelector('#form-status');
-const endpoint = form.dataset.endpoint.trim();
+const endpoint = form.dataset.endpoint?.trim();
 
 const fields = [
   form.elements.name,
@@ -219,9 +229,9 @@ const fields = [
 
 if (endpoint) {
   form.action = endpoint;
-
+} else {
   document.querySelector('#form-note').textContent =
-    'Имя, адрес почты и сообщение будут переданы в Formspree для доставки вашего сообщения.';
+    'Отправка сообщений через сайт сейчас недоступна.';
 }
 
 
@@ -334,7 +344,7 @@ form.addEventListener('submit', async event => {
 });
 
 
-// Фоновое видео
+// До загрузки страницы браузер показывает статичный кадр из ролика.
 
 const heroVideo = document.querySelector('#hero-video');
 
@@ -349,31 +359,32 @@ function updateHeroVideo() {
 
   if (reducedMotion.matches) {
     heroVideo.pause();
-    heroVideo.classList.remove('is-visible');
-
     return;
   }
+
+  if (document.readyState !== 'complete') return;
 
   if (!heroVideo.hasAttribute('src')) {
     heroVideo.src = videoSource;
   }
 
   heroVideo.play().catch(() => {
-    heroVideo.classList.remove('is-visible');
+    // При запрете автозапуска остаётся статичный кадр.
   });
 }
 
-heroVideo.addEventListener('playing', () => {
-  heroVideo.classList.add('is-visible');
-});
-
 heroVideo.addEventListener('error', () => {
-  heroVideo.classList.remove('is-visible');
+  heroVideo.removeAttribute('src');
+  heroVideo.load();
 });
 
 reducedMotion.addEventListener('change', updateHeroVideo);
 
-updateHeroVideo();
+if (document.readyState === 'complete') {
+  updateHeroVideo();
+} else {
+  window.addEventListener('load', updateHeroVideo, { once: true });
+}
 
 
 // Звуковой эффект
