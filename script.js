@@ -257,7 +257,7 @@ showSlide(0);
 const form = document.querySelector('#contact-form');
 
 const submit = form.querySelector('button[type="submit"]');
-const status = document.querySelector('#form-status');
+const formStatus = document.querySelector('#form-status');
 const endpoint = form.dataset.endpoint?.trim();
 
 const fields = [
@@ -333,7 +333,7 @@ form.addEventListener('submit', async event => {
   const invalid = fields.filter(field => !validate(field));
 
   if (invalid.length) {
-    status.textContent = 'Проверьте выделенные поля.';
+    formStatus.textContent = 'Проверьте выделенные поля.';
 
     invalid[0].focus();
 
@@ -341,7 +341,7 @@ form.addEventListener('submit', async event => {
   }
 
   if (!endpoint) {
-    status.textContent =
+    formStatus.textContent =
       'Поля заполнены правильно. Отправка сообщений через сайт сейчас недоступна.';
 
     return;
@@ -354,7 +354,7 @@ form.addEventListener('submit', async event => {
   });
 
   submit.disabled = true;
-  status.textContent = 'Отправляем сообщение…';
+  formStatus.textContent = 'Отправляем сообщение…';
 
   try {
     const response = await fetch(endpoint, {
@@ -371,10 +371,10 @@ form.addEventListener('submit', async event => {
 
     form.reset();
 
-    status.textContent = 'Спасибо! Сообщение отправлено.';
+    formStatus.textContent = 'Спасибо! Сообщение отправлено.';
 
   } catch {
-    status.textContent =
+    formStatus.textContent =
       'Не удалось отправить сообщение. Проверьте соединение и попробуйте ещё раз.';
 
   } finally {
