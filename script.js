@@ -2,53 +2,6 @@
 
 document.documentElement.classList.add('js');
 
-const imagePaths = {
-  portrait: 'img/portrait.jpg',
-  owner: 'img/owner.jpg',
-  founder: 'img/founder.jpg',
-  facade: 'img/facade.jpg',
-  interior: 'img/interior.jpg',
-  counter: 'img/counter.jpg',
-  food: 'img/food.jpg',
-  team: 'img/team.jpg',
-};
-
-const imageDescriptions = {
-  portrait: 'Портрет Густаво Фринга',
-  owner: 'Густаво Фринг у ресторана Los Pollos Hermanos',
-  founder: 'Густаво Фринг в ресторане',
-  facade: 'Фасад ресторана Los Pollos Hermanos',
-  interior: 'Гостевой зал ресторана',
-  counter: 'Стойка выдачи заказов',
-  food: 'Фирменное блюдо',
-  team: 'Команда ресторана',
-};
-
-for (const slot of document.querySelectorAll('[data-image]')) {
-  const key = slot.dataset.image;
-
-  if (!imagePaths[key]) continue;
-
-  const image = new Image();
-
-  image.alt = imageDescriptions[key];
-  image.loading = slot.classList.contains('hero-image')
-    ? 'eager'
-    : 'lazy';
-
-  const fallback = [...slot.childNodes];
-
-  image.addEventListener(
-    'error',
-    () => slot.replaceChildren(...fallback),
-    { once: true }
-  );
-
-  slot.replaceChildren(image);
-  image.src = imagePaths[key];
-}
-
-
 // Мобильное меню
 
 const menu = document.querySelector('#navigation');
@@ -95,9 +48,59 @@ document.addEventListener('keydown', event => {
   }
 });
 
-matchMedia('(min-width: 900px)')
+matchMedia('(min-width: 1051px)')
   .addEventListener('change', () => setMenu(false));
 
+
+
+// Текущий раздел
+
+const navLinks = [...menu.querySelectorAll('a[href^="#"]')];
+const sectionLinks = navLinks.map(link => ({
+  link,
+  section: document.querySelector(link.hash)
+}));
+const pageHeader = document.querySelector('.site-header');
+
+let navigationFrame = 0;
+
+function updateNavigation() {
+  const pageHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+  const sectionLine = pageHeader.offsetHeight + Math.min(140, window.innerHeight * .2);
+  let current = null;
+
+  for (const item of sectionLinks) {
+    if (item.section.getBoundingClientRect().top <= sectionLine) {
+      current = item.link;
+    }
+  }
+
+  if (pageHeight > 0 && window.scrollY >= pageHeight - 2) {
+    current = sectionLinks[sectionLinks.length - 1].link;
+  }
+
+  for (const link of navLinks) {
+    if (link === current) {
+      link.setAttribute('aria-current', 'location');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  }
+
+  navigationFrame = 0;
+}
+
+function requestNavigationUpdate() {
+  if (!navigationFrame) {
+    navigationFrame = requestAnimationFrame(updateNavigation);
+  }
+}
+
+window.addEventListener('scroll', requestNavigationUpdate, { passive: true });
+window.addEventListener('resize', requestNavigationUpdate);
+window.addEventListener('load', requestNavigationUpdate);
+updateNavigation();
 
 // Галерея
 
@@ -167,12 +170,48 @@ document.querySelectorAll('[data-view-step]').forEach(button => {
 cards.forEach((card, i) => {
   card.addEventListener('click', () => {
     galleryTrigger = card;
-    // При сужении окна исходный кадр должен остаться доступным для фокуса.
+
     showSlide(i);
     showView(i);
     viewer.showModal();
     closeViewer.focus();
   });
+});
+
+let swipeStart = null;
+
+viewerImage.addEventListener('touchstart', event => {
+  if (event.touches.length !== 1) {
+    swipeStart = null;
+    return;
+  }
+  const touch = event.touches[0];
+  swipeStart = { x: touch.clientX, y: touch.clientY };
+}, { passive: true });
+
+viewerImage.addEventListener('touchend', event => {
+  if (!swipeStart) return;
+  const touch = event.changedTouches[0];
+  const dx = touch.clientX - swipeStart.x;
+  const dy = touch.clientY - swipeStart.y;
+  swipeStart = null;
+
+  if (Math.abs(dx) >= 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    showView(currentView + (dx < 0 ? 1 : -1));
+  }
+}, { passive: true });
+
+viewerImage.addEventListener('touchcancel', () => {
+  swipeStart = null;
+});
+
+viewer.addEventListener('click', event => {
+  if (event.target !== viewer) return;
+  const rect = viewer.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) {
+    viewer.close();
+  }
 });
 
 closeViewer.addEventListener('click', () => {
@@ -344,47 +383,47 @@ form.addEventListener('submit', async event => {
 });
 
 
-// До загрузки страницы браузер показывает статичный кадр из ролика.
+// Фоновое видео
 
 const heroVideo = document.querySelector('#hero-video');
-
 const videoSource = heroVideo.dataset.src.trim();
-
-const reducedMotion = matchMedia(
-  '(prefers-reduced-motion: reduce)'
-);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function updateHeroVideo() {
   if (!videoSource) return;
 
   if (reducedMotion.matches) {
     heroVideo.pause();
+    heroVideo.classList.remove('is-visible');
     return;
   }
-
-  if (document.readyState !== 'complete') return;
 
   if (!heroVideo.hasAttribute('src')) {
     heroVideo.src = videoSource;
   }
 
   heroVideo.play().catch(() => {
-    // При запрете автозапуска остаётся статичный кадр.
+    heroVideo.classList.remove('is-visible');
   });
 }
 
-heroVideo.addEventListener('error', () => {
-  heroVideo.removeAttribute('src');
-  heroVideo.load();
+heroVideo.addEventListener('playing', () => {
+  if (!reducedMotion.matches) heroVideo.classList.add('is-visible');
 });
 
-reducedMotion.addEventListener('change', updateHeroVideo);
+heroVideo.addEventListener('error', () => {
+  heroVideo.classList.remove('is-visible');
+  if (heroVideo.hasAttribute('src')) {
+    heroVideo.removeAttribute('src');
+    heroVideo.load();
+  }
+});
 
-if (document.readyState === 'complete') {
-  updateHeroVideo();
-} else {
-  window.addEventListener('load', updateHeroVideo, { once: true });
-}
+if (document.readyState === 'complete') updateHeroVideo();
+else window.addEventListener('load', updateHeroVideo, { once: true });
+reducedMotion.addEventListener('change', () => {
+  if (document.readyState === 'complete') updateHeroVideo();
+});
 
 
 // Звуковой эффект

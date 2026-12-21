@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Los Pollos Hermanos — сеть ресторанов в Альбукерке. Узнайте о нашей фирменной курице, команде и стандартах обслуживания.">
-  <meta name="theme-color" content="#7f251e">
-  <title>Los Pollos Hermanos — Густаво Фринг и его команда</title>
+  <meta name="description" content="Los Pollos Hermanos — сеть ресторанов в Альбукерке. Узнайте о её основателе, команде и стандартах обслуживания.">
+  <meta name="theme-color" content="#78261f">
+  <title>Густаво Фринг — Los Pollos Hermanos</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="preload" href="media/hero-poster.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="fonts/PlayfairDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script defer src="script.js"></script>
 </head>
@@ -15,86 +16,139 @@
 <a class="skip" href="#main">К содержанию</a>
 <header class="site-header">
   <div class="wrap nav-row">
-    <a class="brand" href="#top" aria-label="Los Pollos Hermanos, начало страницы"><span>GF</span> LOS POLLOS HERMANOS</a>
+    <a class="brand" href="#top" aria-label="Los Pollos Hermanos, начало страницы">
+      <span class="brand-mark" aria-hidden="true">LPH</span>
+      <span>LOS POLLOS<br>HERMANOS</span>
+    </a>
     <button class="menu-button" aria-expanded="false" aria-controls="navigation" type="button">Меню <span aria-hidden="true">☰</span></button>
     <nav id="navigation" aria-label="Основное меню">
-      <a href="#about">Наш основатель</a><a href="#restaurant">Наши рестораны</a><a href="#history">История сети</a><a href="#principles">Принципы</a><a href="#gallery">Галерея</a><a href="#contact">Контакты</a>
+      <a href="#about">Основатель</a>
+      <a href="#restaurant">Рестораны</a>
+      <a href="#history">История</a>
+      <a href="#principles">Принципы</a>
+      <a href="#gallery">Галерея</a>
+      <a class="nav-contact" href="#contact">Контакты <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
 </header>
+
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <video class="hero-video" id="hero-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="media/hero-poster.webp" data-src="media/los-pollos-falling-chicken.mp4"></video>
+    <video class="hero-video" id="hero-video" muted loop playsinline preload="none" tabindex="-1" poster="media/hero-poster.webp" aria-hidden="true" data-src="media/los-pollos-falling-chicken.mp4"></video>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Los Pollos Hermanos</p>
-        <h1 id="hero-title">Густаво <em>Фринг</em></h1>
+        <p class="eyebrow">Los Pollos Hermanos · Альбукерке</p>
+        <h1 id="hero-title">Густаво<br><em>Фринг</em></h1>
         <p class="hero-role">Основатель Los Pollos Hermanos</p>
-        <p class="hero-line">Добро пожаловать в Los Pollos Hermanos. Мы готовим хрустящую курицу и рады видеть вас в наших ресторанах.</p>
-        <a class="button" href="#about">Познакомиться с нами <span aria-hidden="true">↓</span></a>
+        <p class="hero-line">Добро пожаловать в наш ресторан. Мы готовим хрустящую курицу и рады видеть вас в Los Pollos Hermanos.</p>
+        <div class="hero-actions">
+          <a class="button" href="#about">Познакомиться <span aria-hidden="true">↓</span></a>
+          <a class="button button-outline" href="#restaurant">Наши рестораны <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
       <figure class="hero-figure">
-        <div class="placeholder hero-image" data-image="portrait"><span class="placeholder-mark" aria-hidden="true">GF</span><span>Портрет основателя</span></div>
+        <img class="hero-portrait" src="img/portrait.jpg" width="360" height="514" alt="Портрет Густаво Фринга" fetchpriority="high">
+        <figcaption><span>Густаво Фринг</span><small>Владелец сети ресторанов</small></figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="section wrap" id="about">
-    <p class="eyebrow">Основатель</p><h2>Знакомьтесь, Густаво Фринг</h2>
+  <section class="section wrap" id="about" aria-labelledby="about-title">
+    <div class="section-heading">
+      <p class="eyebrow">Основатель</p>
+      <h2 id="about-title">Знакомьтесь, Густаво Фринг</h2>
+    </div>
     <div class="about-grid">
-      <div class="placeholder about-image" data-image="founder"><span>Густаво Фринг в ресторане</span></div>
-      <div>
+      <figure class="about-figure">
+        <img class="about-image" src="img/founder.jpg" width="236" height="340" loading="lazy" alt="Густаво Фринг в ресторане">
+        <figcaption>Los Pollos Hermanos</figcaption>
+      </figure>
+      <div class="about-copy">
+        <p class="lead-quote">«Хочу, чтобы в любом нашем ресторане вы знали, чего ожидать».</p>
         <p>Я основал Los Pollos Hermanos в Альбукерке, чтобы у гостей было место, куда приятно прийти за хрустящей курицей. С самого начала для меня было важно, чтобы в ресторане одинаково хорошо встречали тех, кто зашёл впервые, и тех, кто обедает у нас каждую неделю.</p>
         <p>Когда я захожу в ресторан, я разговариваю с гостями и спрашиваю команду, как проходит смена. Такие разговоры помогают понять, где мы можем быстрее выдавать заказы и чего гостям не хватает.</p>
-        <p>Хочу, чтобы в любом нашем ресторане вы знали, чего ожидать: горячая курица, чистый стол и сотрудник, к которому можно обратиться с вопросом.</p>
+        <p>Горячая курица, чистый стол и сотрудник, к которому можно обратиться с вопросом — этого мы и добиваемся каждый день.</p>
       </div>
       <aside class="fact-card" aria-label="Об основателе">
         <h3>Об основателе</h3>
-        <dl><dt>Имя</dt><dd>Густаво Фринг</dd><dt>Происхождение</dt><dd>Чили</dd><dt>Занятие</dt><dd>Владелец ресторанной сети</dd><dt>Город</dt><dd>Альбукерке</dd></dl>
+        <dl>
+          <div><dt>Имя</dt><dd>Густаво Фринг</dd></div>
+          <div><dt>Происхождение</dt><dd>Чили</dd></div>
+          <div><dt>Занятие</dt><dd>Владелец ресторанной сети</dd></div>
+          <div><dt>Город</dt><dd>Альбукерке</dd></div>
+        </dl>
       </aside>
     </div>
   </section>
 
-  <section class="section band" id="restaurant"><div class="wrap">
-    <p class="eyebrow">Los Pollos Hermanos</p><h2>Что вас ждёт в наших ресторанах</h2>
-    <p class="intro">Заходите на обед или за ужином по дороге домой. У стойки подскажем, что выбрать, а в зале можно спокойно поесть.</p>
-    <div class="restaurant-grid">
-      <article><div class="placeholder card-image" data-image="food"><span>Фирменная курица</span></div><div class="card-copy"><h3>Фирменное блюдо</h3><p>Наша фирменная курица с хрустящей корочкой подаётся горячей. Спросите у стойки, какие гарниры есть сегодня.</p></div></article>
-      <article><div class="placeholder card-image" data-image="counter"><span>Стойка заказов</span></div><div class="card-copy"><h3>Заказ у стойки</h3><p>Скажите, будете ли вы есть в зале или возьмёте заказ с собой. Перед выдачей мы проверим, что положили всё, что вы заказали.</p></div></article>
-      <article><div class="placeholder card-image" data-image="interior"><span>Зал ресторана</span></div><div class="card-copy"><h3>Место для обеда</h3><p>В зале есть столики для короткого обеда и места, где удобно устроиться с семьёй. Если нужна помощь, обратитесь к сотруднику у стойки.</p></div></article>
+  <section class="section restaurant-section" id="restaurant" aria-labelledby="restaurant-title">
+    <div class="wrap">
+      <div class="section-heading heading-split">
+        <div><p class="eyebrow">Наши рестораны</p><h2 id="restaurant-title">Вкус, за которым возвращаются</h2></div>
+        <p class="section-intro">Заходите на обед или за ужином по дороге домой. У стойки подскажут, что выбрать, а в зале можно спокойно поесть.</p>
+      </div>
+      <div class="restaurant-grid">
+        <article class="restaurant-card restaurant-feature">
+          <div class="card-image"><img src="img/food.jpg" width="597" height="335" loading="lazy" alt="Фирменная жареная курица Los Pollos Hermanos"></div>
+          <div class="card-copy"><h3>Фирменное блюдо</h3><p>Наша курица с хрустящей корочкой подаётся горячей. Спросите у стойки, какие гарниры есть сегодня.</p></div>
+        </article>
+        <article class="restaurant-card">
+          <div class="card-image"><img src="img/counter.jpg" width="638" height="480" loading="lazy" alt="Сотрудники у стойки заказов"></div>
+          <div class="card-copy"><h3>Заказ у стойки</h3><p>Скажите, будете ли вы есть в зале или возьмёте заказ с собой. Перед выдачей мы проверим заказ.</p></div>
+        </article>
+        <article class="restaurant-card">
+          <div class="card-image"><img src="img/interior.jpg" width="547" height="365" loading="lazy" alt="Гостевой зал ресторана"></div>
+          <div class="card-copy"><h3>Место для обеда</h3><p>В зале есть столики для короткого обеда и места, где удобно устроиться с семьёй.</p></div>
+        </article>
+      </div>
     </div>
-  </div></section>
-
-  <section class="section wrap" id="history">
-    <h2>История сети</h2>
-    <p class="intro">Сеть Los Pollos Hermanos выросла из одного ресторана в Альбукерке. Открывая новые заведения, мы сохранили фирменную курицу и общий порядок работы.</p>
-    <ol class="timeline">
-      <li><span>01</span><h3>Начали с курицы</h3><p>Мы составили короткое меню вокруг жареной курицы, за которой хотелось бы вернуться.</p></li>
-      <li><span>02</span><h3>Открылись в Альбукерке</h3><p>В первом ресторане мы наладили работу кухни и стойки, чтобы обслуживать гостей и в обеденный час.</p></li>
-      <li><span>03</span><h3>Открыли новые рестораны</h3><p>Для новых команд мы собрали общие правила приготовления блюд и обслуживания гостей.</p></li>
-      <li><span>04</span><h3>Начали собирать отзывы</h3><p>Гости подсказывают нам, что стоит поправить. Управляющие обсуждают повторяющиеся замечания с командой.</p></li>
-    </ol>
   </section>
 
-  <section class="section dark" id="principles"><div class="wrap">
-    <p class="eyebrow">Работа команды</p><h2>Секрет успеха</h2>
-    <div class="principle-grid">
-      <article><h3>Качество</h3><p>Проверяем заказ перед выдачей, чтобы на подносе или в пакете было всё, что вы попросили.</p></article>
-      <article><h3>Дисциплина</h3><p>До открытия готовим кухню и зал. В начале смены каждый сотрудник знает, за что отвечает.</p></article>
-      <article><h3>Гостеприимство</h3><p>Поможем с выбором, если вы у нас впервые, и уточним ваши пожелания перед оплатой.</p></article>
-      <article><h3>Внимание к отзывам</h3><p>Если во время визита что-то пошло не так, расскажите нам. Управляющий разберёт ситуацию с командой.</p></article>
+  <section class="section wrap" id="history" aria-labelledby="history-title">
+    <div class="section-heading heading-split">
+      <div><p class="eyebrow">Как всё начиналось</p><h2 id="history-title">История сети</h2></div>
+      <p class="section-intro">Los Pollos Hermanos выросла из одного ресторана в Альбукерке. Открывая новые заведения, мы сохранили фирменную курицу и общий порядок работы.</p>
     </div>
-  </div></section>
+    <div class="history-layout">
+      <figure class="history-photo">
+        <img src="img/facade.jpg" width="597" height="335" loading="lazy" alt="Здание ресторана Los Pollos Hermanos">
+        <figcaption>Альбукерке, Нью-Мексико</figcaption>
+      </figure>
+      <div class="history-copy">
+        <p>История Los Pollos Hermanos началась с небольшого меню, в основе которого была жареная курица. В первом ресторане в Альбукерке мы наладили работу кухни и стойки, чтобы гости могли быстро получить заказ даже в обеденный час.</p>
+        <p>По мере роста сети открывались новые рестораны. Для их команд мы разработали общие правила приготовления блюд и обслуживания, сохранив вкус фирменной курицы.</p>
+        <p>Со временем мы начали уделять больше внимания отзывам гостей. Управляющие обсуждают замечания с сотрудниками, чтобы улучшать качество обслуживания в каждом ресторане.</p>
+      </div>
+    </div>
+  </section>
 
-  <section class="section wrap gallery" id="gallery">
-    <h2>Наши рестораны и команда</h2>
+  <section class="section principle-section" id="principles" aria-labelledby="principles-title">
+    <div class="wrap">
+      <div class="section-heading heading-split">
+        <div><p class="eyebrow">Работа команды</p><h2 id="principles-title">Секрет успеха</h2></div>
+        <p class="section-intro">Каждый день мы придерживаемся одних и тех же принципов, чтобы гости могли рассчитывать на хороший сервис.</p>
+      </div>
+      <div class="principle-grid">
+        <article><span class="principle-symbol" aria-hidden="true">✓</span><h3>Качество</h3><p>Проверяем заказ перед выдачей, чтобы на подносе или в пакете было всё, что вы попросили.</p></article>
+        <article><span class="principle-symbol" aria-hidden="true">▤</span><h3>Дисциплина</h3><p>До открытия готовим кухню и зал. В начале смены каждый сотрудник знает, за что отвечает.</p></article>
+        <article><span class="principle-symbol" aria-hidden="true">♡</span><h3>Гостеприимство</h3><p>Поможем с выбором, если вы у нас впервые, и уточним ваши пожелания перед оплатой.</p></article>
+        <article><span class="principle-symbol" aria-hidden="true">✦</span><h3>Внимание к отзывам</h3><p>Если во время визита что-то пошло не так, расскажите нам. Управляющий разберёт ситуацию с командой.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap gallery" id="gallery" aria-labelledby="gallery-title">
+    <div class="section-heading heading-split">
+      <div><p class="eyebrow">В объективе</p><h2 id="gallery-title">Наши рестораны и команда</h2></div>
+      <p class="section-intro">Посмотрите, как выглядят наши рестораны. Нажмите на фотографию, чтобы открыть её в полном размере.</p>
+    </div>
     <div class="gallery__grid">
-      <button class="gallery__card" type="button"><span class="placeholder gallery__image" data-image="owner"><span>Густаво Фринг в ресторане</span></span><span class="gallery__caption">Владелец сети</span></button>
-      <button class="gallery__card" type="button"><span class="placeholder gallery__image" data-image="facade"><span>Вход в ресторан</span></span><span class="gallery__caption">Фасад ресторана</span></button>
-      <button class="gallery__card" type="button"><span class="placeholder gallery__image" data-image="interior"><span>Столики в зале</span></span><span class="gallery__caption">Гостевой зал</span></button>
-      <button class="gallery__card" type="button"><span class="placeholder gallery__image" data-image="counter"><span>Стойка выдачи</span></span><span class="gallery__caption">Стойка выдачи</span></button>
-      <button class="gallery__card" type="button"><span class="placeholder gallery__image" data-image="food"><span>Фирменная курица</span></span><span class="gallery__caption">Фирменное блюдо</span></button>
-      <button class="gallery__card" type="button"><span class="placeholder gallery__image" data-image="team"><span>Сотрудники ресторана</span></span><span class="gallery__caption">Команда ресторана</span></button>
+      <button class="gallery__card" type="button"><span class="gallery__image"><img src="img/owner.jpg" width="500" height="281" loading="lazy" alt="Густаво Фринг у ресторана"></span><span class="gallery__caption">Владелец сети</span></button>
+      <button class="gallery__card" type="button"><span class="gallery__image"><img src="img/facade.jpg" width="597" height="335" loading="lazy" alt="Фасад ресторана"></span><span class="gallery__caption">Фасад ресторана</span></button>
+      <button class="gallery__card" type="button"><span class="gallery__image"><img src="img/interior.jpg" width="547" height="365" loading="lazy" alt="Столики в гостевом зале"></span><span class="gallery__caption">Гостевой зал</span></button>
+      <button class="gallery__card" type="button"><span class="gallery__image"><img src="img/counter.jpg" width="638" height="480" loading="lazy" alt="Сотрудники у стойки"></span><span class="gallery__caption">Стойка выдачи</span></button>
+      <button class="gallery__card" type="button"><span class="gallery__image"><img src="img/food.jpg" width="597" height="335" loading="lazy" alt="Фирменная курица"></span><span class="gallery__caption">Фирменное блюдо</span></button>
+      <button class="gallery__card" type="button"><span class="gallery__image"><img src="img/team.jpg" width="640" height="653" loading="lazy" alt="Команда ресторана и Густаво Фринг"></span><span class="gallery__caption">Команда ресторана</span></button>
     </div>
     <div class="gallery__controls" role="group" aria-label="Перелистывание галереи">
       <button type="button" data-step="-1" aria-label="Предыдущий кадр">←</button><span id="gallery-position" aria-live="polite">1 / 6</span><button type="button" data-step="1" aria-label="Следующий кадр">→</button>
@@ -113,30 +167,41 @@
     </dialog>
   </section>
 
-  <section class="section wrap" id="contact">
-    <p class="eyebrow">Обратная связь</p><h2>Напишите нам</h2>
-    <p class="intro">Расскажите о визите или задайте вопрос о работе ресторана. Если пишете о конкретном заказе, укажите, в каком ресторане и когда вы были.</p>
-    <div class="contact-grid">
-      <form id="contact-form" method="post" action="https://formspree.io/f/xrpkaqbn" data-endpoint="https://formspree.io/f/xrpkaqbn" novalidate>
-        <label for="name">Имя</label><input id="name" name="name" autocomplete="name" required minlength="2" maxlength="60" aria-describedby="name-error"><small id="name-error" class="field-error" hidden></small>
-        <label for="email">Электронная почта</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><small id="email-error" class="field-error" hidden></small>
-        <label for="message">Сообщение</label><textarea id="message" name="message" required minlength="3" maxlength="1000" rows="5" aria-describedby="message-error"></textarea><small id="message-error" class="field-error" hidden></small>
-        <p class="form-note" id="form-note">Formspree передаст ваше имя, электронную почту и сообщение автору учебного сайта.</p>
-        <button class="button" type="submit">Отправить <span aria-hidden="true">→</span></button>
-      </form>
-      <div class="status-card"><h3>Статус отправки</h3><p id="form-status" role="status">Здесь появится статус вашего сообщения.</p></div>
+  <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="contact-copy">
+        <p class="eyebrow">Обратная связь</p>
+        <h2 id="contact-title">Напишите нам</h2>
+        <p class="section-intro">Расскажите о визите или задайте вопрос о работе ресторана. Если пишете о конкретном заказе, укажите, в каком ресторане и когда вы были.</p>
+        <figure class="contact-photo"><img src="img/facade.jpg" width="597" height="335" loading="lazy" alt="Ресторан Los Pollos Hermanos в Альбукерке"><figcaption>Альбукерке, Нью-Мексико</figcaption></figure>
+      </div>
+      <div class="contact-panel">
+        <form id="contact-form" method="post" action="https://formspree.io/f/xrpkaqbn" data-endpoint="https://formspree.io/f/xrpkaqbn" novalidate>
+          <label for="name">Имя</label><input id="name" name="name" autocomplete="name" required minlength="2" maxlength="60" placeholder="Как к вам обращаться" aria-describedby="name-error"><small id="name-error" class="field-error" hidden></small>
+          <label for="email">Электронная почта</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="name@example.com" aria-describedby="email-error"><small id="email-error" class="field-error" hidden></small>
+          <label for="message">Сообщение</label><textarea id="message" name="message" required minlength="3" maxlength="1000" rows="5" placeholder="Расскажите о вашем визите" aria-describedby="message-error"></textarea><small id="message-error" class="field-error" hidden></small>
+          <p class="form-note" id="form-note">Formspree передаст ваше имя, электронную почту и сообщение автору учебного сайта.</p>
+          <button class="button" type="submit">Отправить сообщение <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="status-card"><p id="form-status" role="status">Здесь появится статус вашего сообщения.</p></div>
+      </div>
     </div>
   </section>
 </main>
-<footer class="dark"><div class="wrap footer-row">
-  <div class="staff-call">
-    <button class="staff-bell" type="button" id="staff-bell" aria-label="Вызвать персонал" title="Вызвать персонал">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 16a7 7 0 0 1 14 0v3H5zM10 6h4m-2 0v3"/></svg>
-    </button>
-    <p id="staff-call-status" class="visually-hidden" role="status"></p>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <a class="brand" href="#top" aria-label="Los Pollos Hermanos, начало страницы"><span class="brand-mark" aria-hidden="true">LPH</span><span>LOS POLLOS<br>HERMANOS</span></a>
+    <div class="footer-copy"><p>Альбукерке, Нью-Мексико</p><p>Учебный кейс</p></div>
+    <div class="footer-actions">
+      <div class="staff-call">
+        <button class="staff-bell" type="button" id="staff-bell" aria-label="Вызвать персонал" title="Вызвать персонал">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 16a7 7 0 0 1 14 0v3H5zM10 6h4m-2 0v3"/></svg>
+        </button>
+        <p id="staff-call-status" class="visually-hidden" role="status"></p>
+      </div>
+      <a class="back-top" href="#top" aria-label="К началу страницы">↑</a>
+    </div>
   </div>
-  <div><p><strong>Los Pollos Hermanos</strong> · Альбукерке, Нью-Мексико</p><p>Учебный проект. Репенко Ярослав Андреевич, ИСП-341 · 2026</p></div>
-  <div><a href="#contact">Контакты</a></div>
-</div></footer>
+</footer>
 </body>
 </html>
